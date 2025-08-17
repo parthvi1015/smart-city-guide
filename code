@@ -1,0 +1,336 @@
+import java.util.Scanner;
+
+class City 
+{
+    String name;
+    String state;
+    String status;
+    TouristPlace[] places;
+    static int cityCount = 0;
+
+    // Constructor
+    public City(String name, String state, String status, TouristPlace[] places) 
+	{
+        this.name = name;
+        this.state = state;
+        this.status = status;
+        this.places = places;
+        cityCount++;
+    }
+
+    // Nested Class for Tourist Places
+    static class TouristPlace 
+	{
+        String placeName;
+        String description;
+
+        TouristPlace(String placeName, String description) 
+		{
+            this.placeName = placeName;
+            this.description = description;
+        }
+    }
+
+    // Display city details
+    public void displayCityDetails() 
+	{
+		System.out.println("------------------------------------------------------------------------------------");
+        System.out.println("\nCity: " + this.name);
+		System.out.println("------------------------------------------------------------------------------------");
+        System.out.println("State: " + this.state);
+		System.out.println("------------------------------------------------------------------------------------");
+        System.out.println("Status: " + this.status);
+		System.out.println("------------------------------------------------------------------------------------");
+        System.out.println("Tourist Places:");
+        for (TouristPlace place : places) 
+		{
+            System.out.println(" - " + place.placeName + ": " + place.description);       
+		}
+
+    }
+}
+
+// SmartCityGuide extending City
+class SmartCityGuide extends City 
+{
+    String[] transportOptions;
+    String[] emergencyContacts;
+    String[] restaurants;
+    String[] educationCenters;
+
+    // Constructor
+    SmartCityGuide(String name, String state, String status, TouristPlace[] places,
+                   String[] transportOptions, String[] emergencyContacts,
+                   String[] restaurants, String[] educationCenters) {
+        super(name, state, status, places);
+        this.transportOptions = transportOptions;
+        this.emergencyContacts = emergencyContacts;
+        this.restaurants = restaurants;
+        this.educationCenters = educationCenters;
+    }
+
+    // Display Smart City Details
+    void displaySmartCityDetails() 
+	{
+        super.displayCityDetails();
+		System.out.println("------------------------------------------------------------------------------------");
+        System.out.println("Transport Options: ");
+        for (String t : transportOptions)
+		{
+            System.out.println(" - " + t);
+        }
+		System.out.println("------------------------------------------------------------------------------------");
+        System.out.println("Emergency Contacts: ");
+        for (String e : emergencyContacts)
+		{
+            System.out.println(" - " + e);
+        }
+		System.out.println("------------------------------------------------------------------------------------");
+        System.out.println("Restaurants: ");
+        for (String r : restaurants) 
+		{
+            System.out.println(" - " + r);
+        }
+		System.out.println("------------------------------------------------------------------------------------");
+        System.out.println("Education Centers: ");
+        for (String ed : educationCenters)
+		{
+            System.out.println(" - " + ed);
+        }
+    }
+}
+
+class SmartCityGuideSystem
+ {
+    static SmartCityGuide[] cities = new SmartCityGuide[50];
+    static int cityIndex = 0;
+
+    // Add a new city
+    static void addCity()
+	{
+        if (cityIndex >= cities.length) 
+		{
+            System.out.println("City storage full!");
+            return;
+        }
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter City Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter City State: ");
+        String state = sc.nextLine();
+
+        System.out.print("Enter  City Status: ");
+        String status = sc.nextLine();
+
+        // Tourist places
+        System.out.print("Enter number of tourist places: ");
+        int placeCount = sc.nextInt();
+        sc.nextLine();  
+        City.TouristPlace[] places = new City.TouristPlace[placeCount];
+
+        for (int i = 0; i < placeCount; i++) 
+		{
+			System.out.println("--------------------------------------------------------");
+			System.out.println();
+			System.out.println("Enter "+(i+1)+" City Place:");
+            String placeName = sc.nextLine();
+            System.out.println("Enter "+(i+1)+" City Description: ");
+            String desc = sc.nextLine();
+			System.out.println();
+			System.out.println("--------------------------------------------------------");
+            places[i] = new City.TouristPlace(placeName, desc);
+        }
+
+        // Asking for transport options
+        System.out.print("Enter number of transport options: ");
+        int transportCount = sc.nextInt();
+        sc.nextLine(); 
+        String[] transportOptions = new String[transportCount];
+        for (int i = 0; i < transportCount; i++) 
+		{
+			System.out.println("--------------------------------------------------------");
+			System.out.println();
+			System.out.println("Enter "+(i+1)+" TouristPlace:");
+            transportOptions[i] = sc.nextLine();
+			System.out.println();
+			System.out.println("--------------------------------------------------------");
+		}
+
+        // Asking for restaurants
+        System.out.print("Enter number of restaurants: ");
+        int restaurantCount = sc.nextInt();
+        sc.nextLine(); 
+        String[] restaurants = new String[restaurantCount];
+        for (int i = 0; i < restaurantCount; i++) 
+		{
+			System.out.println("--------------------------------------------------------");
+			System.out.println();
+			System.out.println("Enter "+(i+1)+" Restaurant Name:");
+			restaurants[i] = sc.nextLine();
+			System.out.println();
+			System.out.println("--------------------------------------------------------");
+        }
+
+        // Asking for education centers
+        System.out.print("Enter number of education centers: ");
+        int educationCount = sc.nextInt();
+        sc.nextLine(); 
+        String[] educationCenters = new String[educationCount];
+        for (int i = 0; i < educationCount; i++)
+		{
+			System.out.println("--------------------------------------------------------");
+			System.out.println();
+			System.out.println("Enter "+(i+1)+" Education Center");
+            educationCenters[i] = sc.nextLine();
+			System.out.println();
+			System.out.println("--------------------------------------------------------");
+        }
+
+        // Emergency contacts (hardcoded)
+		System.out.println("------------------------------------------------------------------------------------");
+        String[] emergencyContacts = {"Police: 100", "Ambulance: 102"};
+		System.out.println("------------------------------------------------------------------------------------");
+
+        // Creating a new SmartCityGuide object with the data collected
+        cities[cityIndex++] = new SmartCityGuide(name, state, status, places, transportOptions, emergencyContacts, restaurants, educationCenters);
+		System.out.println("City added successfully!");
+		System.out.println("--------------------------------------------------------");
+    }
+
+    // List all cities
+    static void listCities() 
+	{
+        if (cityIndex == 0) 
+		{
+            System.out.println("No cities available.");
+            return;
+        }
+        System.out.println("\nCities Available:");
+        for (int i = 0; i < cityIndex; i++)
+		{
+            System.out.println(" - " + cities[i].name);
+        }
+    }
+
+    // Search for a city
+    static void searchCity()
+	{
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter city name to search: ");
+        String cityName = sc.nextLine();
+
+        for (int i = 0; i < cityIndex; i++)
+			{
+            if (cities[i].name.equalsIgnoreCase(cityName))
+			{
+                cities[i].displaySmartCityDetails();
+                return;
+            }
+        }
+        System.out.println("City not found.");
+    }
+
+    // Search for a tourist place
+    static void searchTouristPlace() 
+	{
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter tourist place name: ");
+        String placeName = sc.nextLine();
+
+        for (int i = 0; i < cityIndex; i++)
+		{
+            for (City.TouristPlace place : cities[i].places)
+			{
+                if (place.placeName.equalsIgnoreCase(placeName))
+				{
+                    System.out.println(placeName + " found in " + cities[i].name + ": " + place.description);
+                    return;
+                }
+            }
+        }
+        System.out.println("Tourist place not found.");
+    }
+
+    // View cities by state
+    static void viewCitiesByState()
+	{
+        if (cityIndex == 0) 
+		{
+            System.out.println("No cities available.");
+            return;
+        }
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter the state name to filter cities: ");
+        String state = sc.nextLine();
+
+        boolean found = false;
+        System.out.println("\nCities in " + state + ":");
+        for (int i = 0; i < cityIndex; i++)
+		{
+            if (cities[i].state.equalsIgnoreCase(state)) 
+			{
+                System.out.println(" - " + cities[i].name);
+                found = true;
+            }
+        }
+
+        if (!found) 
+		{
+            System.out.println("No cities found in the specified state.");
+        }
+    }
+
+    // Main Menu
+    public static void main(String[] args)
+	{
+		    System.out.println("------------------------------------------------------------------------------------");
+            System.out.println("||----------------------- Welcome To Smart City Guide System----------------------||");
+            System.out.println("------------------------------------------------------------------------------------");
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do 
+		{
+			System.out.println("------------------------------------------------------------------------------------");
+            System.out.println("1. Add a City");
+            System.out.println("2. List Cities");
+            System.out.println("3. Search City");
+            System.out.println("4. View Cities by State");
+            System.out.println("5. Search Tourist Place");
+            System.out.println("6. Exit");
+			System.out.println("------------------------------------------------------------------------------------");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+			System.out.println("------------------------------------------------------------------------------------");
+
+            switch (choice) {
+                case 1:
+                    addCity();
+                    break;
+                case 2:
+                    listCities();
+                    break;
+                case 3:
+                    searchCity();
+                    break;
+                case 4:
+                    viewCitiesByState();
+                    break;
+                case 5:
+                    searchTouristPlace();
+                    break;
+                case 6:
+					System.out.println("--------------------------------------------------------------------------------");
+                    System.out.println("||              THANK YOU FOR VISITING SMART CITY GUIDE!!!!!                  ||");
+					System.out.println("--------------------------------------------------------------------------------");
+                    break;
+                default:
+                    System.out.println("Invalid choice! Try again.");
+            }
+        } while (choice != 6);
+    }
+}
